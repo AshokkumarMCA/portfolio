@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashok Kumar P - AI/ML Analyst</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Enhanced mobile compatibility */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .portfolio-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #f39c12, #e74c3c);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .name {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .title {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+        
+        .contact-item i {
+            color: #f39c12;
+        }
+        
+        .main-content {
+            padding: 50px 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #3498db, #f39c12);
+            border-radius: 2px;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+            font-size: 1.1em;
+            line-height: 1.8;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .summary::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 60px;
+            color: #3498db;
+            opacity: 0.2;
+            font-family: serif;
+        }
+        
+        .experience-item, .education-item, .project-item {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 4px solid #f39c12;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experience-item::before, .project-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(52, 152, 219, 0.05), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .experience-item:hover::before, .project-item:hover::before {
+            right: -30%;
+        }
+        
+        .job-title, .project-title {
+            font-size: 1.3em;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .company, .duration {
+            color: #7f8c8d;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+        
+        .company {
+            font-weight: 500;
+        }
+        
+        .description {
+            line-height: 1.7;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 4px solid #e74c3c;
+        }
+        
+        .skill-category h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: flex-start;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .tech-stack {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .tech-stack h3 {
+            color: #f39c12;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.4em;
+        }
+        
+        .tech-icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        
+        .tech-icon {
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-icon:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .tech-icon i {
+            font-size: 2em;
+            margin-bottom: 8px;
+            color: #f39c12;
+        }
+        
+        /* Improved touch targets and accessibility */
+        .contact-item, .skill-tag, .achievement-badge, .tech-icon {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        .skill-tag, .achievement-badge {
+            min-height: 36px;
+        }
+        
+        /* Better text readability */
+        .summary, .description {
+            text-align: justify;
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            -ms-hyphens: auto;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -8px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: #f39c12;
+            border-radius: 50%;
+            box-shadow: 0 0 0 3px white, 0 0 0 6px #f39c12;
+        }
+        
+        /* Mobile First - Small devices (phones, 576px and down) */
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .portfolio-container {
+                margin: 0;
+                border-radius: 10px;
+            }
+            
+            .header, .main-content {
+                padding: 25px 20px;
+            }
+            
+            .name {
+                font-size: 1.8em;
+            }
+            
+            .title {
+                font-size: 1.1em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .contact-item {
+                font-size: 0.9em;
+            }
+            
+            .section-title {
+                font-size: 1.5em;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .tech-icons {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+            
+            .tech-icon {
+                padding: 10px;
+            }
+            
+            .tech-icon i {
+                font-size: 1.5em;
+            }
+            
+            .experience-item, .education-item, .project-item {
+                padding: 20px;
+                margin-bottom: 15px;
+            }
+            
+            .job-title, .project-title {
+                font-size: 1.2em;
+            }
+            
+            .skill-category {
+                padding: 20px;
+            }
+            
+            .summary {
+                padding: 20px;
+                font-size: 1em;
+            }
+        }
+        
+        /* Medium devices (tablets, 577px to 768px) */
+        @media (min-width: 577px) and (max-width: 768px) {
+            .portfolio-container {
+                margin: 15px;
+                border-radius: 15px;
+            }
+            
+            .header, .main-content {
+                padding: 35px 30px;
+            }
+            
+            .name {
+                font-size: 2.2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tech-icons {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        /* Large devices (desktops, 769px to 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .portfolio-container {
+                max-width: 900px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tech-icons {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+        
+        /* Extra large devices (large desktops, 1025px and up) */
+        @media (min-width: 1025px) {
+            .portfolio-container {
+                max-width: 1000px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tech-icons {
+                grid-template-columns: repeat(8, 1fr);
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .experience-item:hover::before, 
+            .project-item:hover::before {
+                right: -30%;
+            }
+            
+            .tech-icon:hover {
+                transform: none;
+                background: rgba(255,255,255,0.15);
+            }
+            
+            .experience-item, 
+            .project-item {
+                transition: none;
+            }
+        }
+        
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .profile-pic {
+                border-width: 2px;
+            }
+            
+            .timeline-dot {
+                width: 10px;
+                height: 10px;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .portfolio-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .header::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="profile-pic">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h1 class="name">Ashok Kumar P</h1>
+                <p class="title">AI/ML Analyst</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>ashok.phdj@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>MCA Graduate 2024</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>India</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-user-circle"></i> Professional Summary</h2>
+                <div class="summary">
+                    Dynamic AI/ML Analyst with a strong foundation in machine learning, deep learning, and cloud technologies. Recently graduated MCA professional with hands-on experience in developing intelligent solutions using cutting-edge technologies. Proven expertise in building end-to-end ML solutions, from data processing and model development to deployment across multiple cloud platforms including AWS, Azure, and GCP. Passionate about leveraging AI to solve real-world business problems.
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Professional Experience</h2>
+                
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <h3 class="job-title">AI/ML Analyst</h3>
+                    <p class="company">ZEB • Current Position (5+ months)</p>
+                    <p class="duration">2024 - Present</p>
+                    <div class="description">
+                        <p><strong>Key Achievements:</strong></p>
+                        • Developed deep learning object detection solutions utilizing AWS SageMaker, S3, and Lambda services<br>
+                        • Implemented scalable data processing pipelines using Databricks for large volume data handling<br>
+                        • Performed comprehensive EDA and trained time series models to solve critical business problems<br>
+                        • Currently developing batch inference solutions across AWS Bedrock, Azure, and GCP platforms<br>
+                        • Gaining expertise in Temporal Python SDK for workflow orchestration<br>
+                        • Successfully transitioned complex ML models from development to production environments
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <span class="achievement-badge">Deep Learning</span>
+                        <span class="achievement-badge">AWS SageMaker</span>
+                        <span class="achievement-badge">Databricks</span>
+                        <span class="achievement-badge">Time Series</span>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <h3 class="job-title">AI/ML Trainee Engineer</h3>
+                    <p class="company">ZEB • 8 months</p>
+                    <p class="duration">2024</p>
+                    <div class="description">
+                        <p><strong>Learning & Development Phase:</strong></p>
+                        • Mastered SQL with PostgreSQL for efficient data management and querying<br>
+                        • Developed proficiency in Python programming for ML applications<br>
+                        • Built responsive web applications using React framework<br>
+                        • Specialized in Generative AI, Prompt Engineering, and RAG implementation<br>
+                        • Gained hands-on experience with ORM technologies for database interactions<br>
+                        • Successfully completed multiple high-impact projects demonstrating practical AI skills
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="timeline-dot"></div>
+                    <h3 class="job-title">Intern</h3>
+                    <p class="company">Aspire Systems India Pvt Limited • 6 months</p>
+                    <p class="duration">2024</p>
+                    <div class="description">
+                        • Completed comprehensive internship program focused on software development fundamentals<br>
+                        • Gained industry exposure and practical experience in enterprise software development<br>
+                        • Developed foundational skills in programming and project management<br>
+                        • Collaborated with experienced developers on real-world projects
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Education</h2>
+                <div class="education-item">
+                    <h3 class="job-title">Master of Computer Applications (MCA)</h3>
+                    <p class="company">Graduated 2024</p>
+                    <div class="description">
+                        Comprehensive curriculum covering advanced computer science concepts, software engineering principles, and emerging technologies in AI/ML domain.
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-project-diagram"></i> Key Projects</h2>
+                
+                <div class="project-item">
+                    <h3 class="project-title">1. Medical Chatbot with RAG Implementation</h3>
+                    <div class="description">
+                        Developed an intelligent medical chatbot utilizing Retrieval-Augmented Generation (RAG) technology to provide accurate medical information and assistance. Implemented advanced NLP techniques for understanding medical queries and generating contextually relevant responses.
+                        <div style="margin-top: 10px;">
+                            <span class="skill-tag">RAG</span>
+                            <span class="skill-tag">NLP</span>
+                            <span class="skill-tag">Healthcare AI</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <h3 class="project-title">2. Book Recommendation System using Generative AI</h3>
+                    <div class="description">
+                        Created an advanced book recommendation engine powered by Generative AI algorithms. The system analyzes user preferences, reading history, and book metadata to provide personalized recommendations with high accuracy.
+                        <div style="margin-top: 10px;">
+                            <span class="skill-tag">Generative AI</span>
+                            <span class="skill-tag">Recommendation Systems</span>
+                            <span class="skill-tag">ML Algorithms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <h3 class="project-title">3. Document Reviewer API with OCR & FastAPI</h3>
+                    <div class="description">
+                        Built a comprehensive document review system combining OCR technology with FastAPI framework. Developed both backend API services and React frontend interface for seamless document processing, text extraction, and review workflows.
+                        <div style="margin-top: 10px;">
+                            <span class="skill-tag">OCR</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">API Development</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-cogs"></i> Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4><i class="fas fa-brain"></i> AI/ML Technologies</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">Deep Learning</span>
+                            <span class="skill-tag">Generative AI</span>
+                            <span class="skill-tag">RAG</span>
+                            <span class="skill-tag">Time Series</span>
+                            <span class="skill-tag">Object Detection</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4><i class="fas fa-code"></i> Programming & Frameworks</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">FastAPI</span>
+                            <span class="skill-tag">ORM</span>
+                            <span class="skill-tag">Temporal SDK</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4><i class="fas fa-cloud"></i> Cloud & Platforms</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">AWS SageMaker</span>
+                            <span class="skill-tag">AWS S3</span>
+                            <span class="skill-tag">AWS Lambda</span>
+                            <span class="skill-tag">AWS Bedrock</span>
+                            <span class="skill-tag">Azure</span>
+                            <span class="skill-tag">GCP</span>
+                            <span class="skill-tag">Databricks</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4><i class="fas fa-database"></i> Data & Analytics</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">EDA</span>
+                            <span class="skill-tag">Data Processing</span>
+                            <span class="skill-tag">Batch Inference</span>
+                            <span class="skill-tag">OCR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <h3><i class="fas fa-tools"></i> Technology Stack</h3>
+                    <div class="tech-icons">
+                        <div class="tech-icon">
+                            <i class="fab fa-python"></i>
+                            <div>Python</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fab fa-react"></i>
+                            <div>React</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fab fa-aws"></i>
+                            <div>AWS</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fas fa-database"></i>
+                            <div>SQL</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fas fa-brain"></i>
+                            <div>AI/ML</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fab fa-microsoft"></i>
+                            <div>Azure</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fab fa-google"></i>
+                            <div>GCP</div>
+                        </div>
+                        <div class="tech-icon">
+                            <i class="fas fa-robot"></i>
+                            <div>Gen AI</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title"><i class="fas fa-chart-line"></i> Career Highlights</h2>
+                <div class="summary">
+                    ✨ <strong>Rapid Career Progression:</strong> Successfully transitioned from trainee to analyst role within 8 months<br>
+                    🚀 <strong>Multi-Cloud Expertise:</strong> Hands-on experience across AWS, Azure, and GCP platforms<br>
+                    🔬 <strong>End-to-End ML Solutions:</strong> From data processing to model deployment and inference<br>
+                    💡 <strong>Innovation Focus:</strong> Specialized in cutting-edge technologies like Generative AI and RAG<br>
+                    🏆 <strong>Project Success:</strong> Delivered multiple high-impact AI/ML projects solving real business problems<br>
+                    📈 <strong>Continuous Learning:</strong> Actively expanding expertise in emerging technologies and cloud services
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
